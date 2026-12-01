@@ -1,1 +1,191 @@
-{}
+{
+  "windows11-bbr2-issue": [
+    {
+      "slug": "blog-rebuild-plan",
+      "title": "从 Typecho 到 Astro：博客重建之旅",
+      "similarity": 0.357
+    },
+    {
+      "slug": "funrounds-cs2-devlog-1",
+      "title": "[妹萌え!] FunRounds!-CS2 Dev Log #1 (2026.11)",
+      "similarity": 0.351
+    },
+    {
+      "slug": "docker-rustdesk-aliyun",
+      "title": "阿里云 Docker 镜像源导致 RustDesk 服务异常",
+      "similarity": 0.35
+    },
+    {
+      "slug": "funrounds-cs2-devlog-2",
+      "title": "[妹萌え!] FunRounds!-CS2 Dev Log #2 (2026.12)",
+      "similarity": 0.338
+    },
+    {
+      "slug": "discord-bot-create",
+      "title": "Discord Bot 开发与部署",
+      "similarity": 0.297
+    }
+  ],
+  "migrate-to-koharu": [
+    {
+      "slug": "blog-rebuild-plan",
+      "title": "从 Typecho 到 Astro：博客重建之旅",
+      "similarity": 0.61
+    },
+    {
+      "slug": "funrounds-cs2-devlog-1",
+      "title": "[妹萌え!] FunRounds!-CS2 Dev Log #1 (2026.11)",
+      "similarity": 0.368
+    },
+    {
+      "slug": "funrounds-cs2-devlog-2",
+      "title": "[妹萌え!] FunRounds!-CS2 Dev Log #2 (2026.12)",
+      "similarity": 0.327
+    },
+    {
+      "slug": "docker-rustdesk-aliyun",
+      "title": "阿里云 Docker 镜像源导致 RustDesk 服务异常",
+      "similarity": 0.306
+    },
+    {
+      "slug": "windows11-bbr2-issue",
+      "title": "Windows 11 BBR2 网络优化指南：收益与隐患",
+      "similarity": 0.283
+    }
+  ],
+  "funrounds-cs2-devlog-2": [
+    {
+      "slug": "funrounds-cs2-devlog-1",
+      "title": "[妹萌え!] FunRounds!-CS2 Dev Log #1 (2026.11)",
+      "similarity": 0.855
+    },
+    {
+      "slug": "discord-bot-create",
+      "title": "Discord Bot 开发与部署",
+      "similarity": 0.362
+    },
+    {
+      "slug": "windows11-bbr2-issue",
+      "title": "Windows 11 BBR2 网络优化指南：收益与隐患",
+      "similarity": 0.338
+    },
+    {
+      "slug": "migrate-to-koharu",
+      "title": "从 Yukina 到 astro-koharu：博客再次迁移与架构取舍",
+      "similarity": 0.327
+    },
+    {
+      "slug": "blog-rebuild-plan",
+      "title": "从 Typecho 到 Astro：博客重建之旅",
+      "similarity": 0.301
+    }
+  ],
+  "funrounds-cs2-devlog-1": [
+    {
+      "slug": "funrounds-cs2-devlog-2",
+      "title": "[妹萌え!] FunRounds!-CS2 Dev Log #2 (2026.12)",
+      "similarity": 0.855
+    },
+    {
+      "slug": "discord-bot-create",
+      "title": "Discord Bot 开发与部署",
+      "similarity": 0.377
+    },
+    {
+      "slug": "migrate-to-koharu",
+      "title": "从 Yukina 到 astro-koharu：博客再次迁移与架构取舍",
+      "similarity": 0.368
+    },
+    {
+      "slug": "windows11-bbr2-issue",
+      "title": "Windows 11 BBR2 网络优化指南：收益与隐患",
+      "similarity": 0.351
+    },
+    {
+      "slug": "blog-rebuild-plan",
+      "title": "从 Typecho 到 Astro：博客重建之旅",
+      "similarity": 0.35
+    }
+  ],
+  "docker-rustdesk-aliyun": [
+    {
+      "slug": "discord-bot-create",
+      "title": "Discord Bot 开发与部署",
+      "similarity": 0.363
+    },
+    {
+      "slug": "windows11-bbr2-issue",
+      "title": "Windows 11 BBR2 网络优化指南：收益与隐患",
+      "similarity": 0.35
+    },
+    {
+      "slug": "funrounds-cs2-devlog-1",
+      "title": "[妹萌え!] FunRounds!-CS2 Dev Log #1 (2026.11)",
+      "similarity": 0.332
+    },
+    {
+      "slug": "blog-rebuild-plan",
+      "title": "从 Typecho 到 Astro：博客重建之旅",
+      "similarity": 0.311
+    },
+    {
+      "slug": "migrate-to-koharu",
+      "title": "从 Yukina 到 astro-koharu：博客再次迁移与架构取舍",
+      "similarity": 0.306
+    }
+  ],
+  "discord-bot-create": [
+    {
+      "slug": "funrounds-cs2-devlog-1",
+      "title": "[妹萌え!] FunRounds!-CS2 Dev Log #1 (2026.11)",
+      "similarity": 0.377
+    },
+    {
+      "slug": "blog-rebuild-plan",
+      "title": "从 Typecho 到 Astro：博客重建之旅",
+      "similarity": 0.368
+    },
+    {
+      "slug": "docker-rustdesk-aliyun",
+      "title": "阿里云 Docker 镜像源导致 RustDesk 服务异常",
+      "similarity": 0.363
+    },
+    {
+      "slug": "funrounds-cs2-devlog-2",
+      "title": "[妹萌え!] FunRounds!-CS2 Dev Log #2 (2026.12)",
+      "similarity": 0.362
+    },
+    {
+      "slug": "windows11-bbr2-issue",
+      "title": "Windows 11 BBR2 网络优化指南：收益与隐患",
+      "similarity": 0.297
+    }
+  ],
+  "blog-rebuild-plan": [
+    {
+      "slug": "migrate-to-koharu",
+      "title": "从 Yukina 到 astro-koharu：博客再次迁移与架构取舍",
+      "similarity": 0.61
+    },
+    {
+      "slug": "discord-bot-create",
+      "title": "Discord Bot 开发与部署",
+      "similarity": 0.368
+    },
+    {
+      "slug": "windows11-bbr2-issue",
+      "title": "Windows 11 BBR2 网络优化指南：收益与隐患",
+      "similarity": 0.357
+    },
+    {
+      "slug": "funrounds-cs2-devlog-1",
+      "title": "[妹萌え!] FunRounds!-CS2 Dev Log #1 (2026.11)",
+      "similarity": 0.35
+    },
+    {
+      "slug": "docker-rustdesk-aliyun",
+      "title": "阿里云 Docker 镜像源导致 RustDesk 服务异常",
+      "similarity": 0.311
+    }
+  ]
+}

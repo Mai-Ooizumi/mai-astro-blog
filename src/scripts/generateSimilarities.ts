@@ -19,11 +19,10 @@ import { glob } from 'glob';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import strip from 'strip-markdown';
-import { getNonDefaultLocaleGlobs } from './locale-filter';
+import { BLOG_CONTENT_GLOB, extractPostSlug, getBlogContentIgnoreGlobs } from './locale-filter';
 
 // --------- Configuration ---------
-const CONTENT_GLOB = 'src/content/blog/**/*.md';
-const NON_DEFAULT_LOCALE_GLOBS = getNonDefaultLocaleGlobs();
+const IGNORE_GLOBS = getBlogContentIgnoreGlobs();
 const OUTPUT_FILE = 'src/assets/similarities.json';
 const TOP_N_SIMILAR = 5;
 const MODEL_NAME = 'Snowflake/snowflake-arctic-embed-m-v2.0';
@@ -155,7 +154,8 @@ function dotProduct(a: Float32Array, b: Float32Array): number {
  * This AST-based approach is more reliable than regex
  */
 async function getPlainText(markdown: string): Promise<string> {
-  const result = await remark().use(strip).process(markdown);
+  const withoutJsxComments = markdown.replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+  const result = await remark().use(strip).process(withoutJsxComments);
   return (
     String(result)
       // Remove import/export statements (MDX)
@@ -177,16 +177,6 @@ async function getPlainText(markdown: string): Promise<string> {
       .replace(/\s{2,}/g, ' ')
       .trim()
   );
-}
-
-/**
- * Extract slug from file path, with support for custom link field
- */
-function extractSlug(filePath: string, link?: string): string {
-  if (link) return link.toLowerCase();
-  // Extract from path: src/content/blog/foo/bar.md -> foo/bar
-  const relativePath = filePath.replace(/^src\/content\/blog\//, '').replace(/\.md$/, '');
-  return relativePath.toLowerCase();
 }
 
 /**
@@ -212,7 +202,7 @@ async function processFile(filePath: string, summaries: SummariesMap): Promise<P
       return null;
     }
 
-    const slug = extractSlug(filePath, frontmatter.link as string | undefined);
+    const slug = extractPostSlug(filePath, frontmatter.link as string | undefined);
 
     // Use AI summary if available, otherwise use description
     const aiSummary = summaries[slug]?.summary;
@@ -342,7 +332,7 @@ async function main() {
     console.log(chalk.green('Model loaded!\n'));
 
     // 3. Find all markdown files
-    const files = await glob(CONTENT_GLOB, { ignore: NON_DEFAULT_LOCALE_GLOBS });
+    const files = await glob(BLOG_CONTENT_GLOB, { ignore: IGNORE_GLOBS });
     if (!files.length) {
       console.log(chalk.yellow('No content files found.'));
       return;

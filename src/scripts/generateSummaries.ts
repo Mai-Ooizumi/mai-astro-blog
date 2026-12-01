@@ -23,11 +23,10 @@ import { glob } from 'glob';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import strip from 'strip-markdown';
-import { getNonDefaultLocaleGlobs } from './locale-filter';
+import { BLOG_CONTENT_GLOB, extractPostSlug, getBlogContentIgnoreGlobs } from './locale-filter';
 
 // --------- Configuration ---------
-const CONTENT_GLOB = 'src/content/blog/**/*.md';
-const NON_DEFAULT_LOCALE_GLOBS = getNonDefaultLocaleGlobs();
+const IGNORE_GLOBS = getBlogContentIgnoreGlobs();
 const CACHE_FILE = '.cache/summaries-cache.json';
 const OUTPUT_FILE = 'src/assets/summaries.json';
 const CACHE_VERSION = '1';
@@ -108,7 +107,8 @@ function isCacheValid(cache: SummariesCache, model: string): boolean {
 }
 
 async function getPlainText(markdown: string): Promise<string> {
-  const result = await remark().use(strip).process(markdown);
+  const withoutJsxComments = markdown.replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+  const result = await remark().use(strip).process(withoutJsxComments);
   return String(result)
     .replace(/^import\s+.*$/gm, '')
     .replace(/^export\s+.*$/gm, '')
@@ -119,12 +119,6 @@ async function getPlainText(markdown: string): Promise<string> {
     .replace(/\n{3,}/g, '\n\n')
     .replace(/\s{2,}/g, ' ')
     .trim();
-}
-
-function extractSlug(filePath: string, link?: string): string {
-  if (link) return link.toLowerCase();
-  const relativePath = filePath.replace(/^src\/content\/blog\//, '').replace(/\.md$/, '');
-  return relativePath.toLowerCase();
 }
 
 // --------- LLM API ---------
@@ -186,7 +180,7 @@ async function processFile(filePath: string): Promise<PostData | null> {
       return null;
     }
 
-    const slug = extractSlug(filePath, frontmatter.link as string | undefined);
+    const slug = extractPostSlug(filePath, frontmatter.link as string | undefined);
 
     const plainText = await getPlainText(body);
     const hash = computeHash(content);
@@ -254,7 +248,7 @@ async function main() {
     }
 
     // Find all markdown files
-    const files = await glob(CONTENT_GLOB, { ignore: NON_DEFAULT_LOCALE_GLOBS });
+    const files = await glob(BLOG_CONTENT_GLOB, { ignore: IGNORE_GLOBS });
     if (!files.length) {
       console.log(chalk.yellow('No content files found.'));
       return;
