@@ -61,7 +61,7 @@ i18n:
 categoryMap:
   开发笔记: dev-notes
   运维: ops
-  FunRounds-CS2: funrounds
+  FunRounds: funrounds
 
 # =============================================================================
 # Featured Categories (Homepage)
@@ -102,10 +102,10 @@ featuredCategories:
 # -----------------------------------------------------------------------------
 featuredSeries:
   - slug: funrounds
-    categoryName: FunRounds-CS2
-    label: FunRounds-CS2
-    fullName: '[妹萌え!] FunRounds!-CS2 Dev Log'
-    description: 妹萌え! CS2 趣味回合制插件开发日志：记录核心框架重构、玩法复刻与脑洞新机制的折腾过程。
+    categoryName: FunRounds
+    label: FunRounds
+    fullName: '[妹萌え!] FunRounds! Dev Log'
+    description: 妹萌え! FunRounds! 插件开发日志：记录核心框架重构、玩法复刻与脑洞新机制的折腾过程。
     cover: /img/cover/12.webp
     enabled: true
     icon: ri:gamepad-line
