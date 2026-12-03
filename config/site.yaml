@@ -280,8 +280,8 @@ content:
   enableCodeCopy: true # 代码复制按钮
   enableCodeFullscreen: true # 代码全屏按钮
   enableLinkEmbed: true # 链接卡片预览
-  enableCodePenEmbed: true # CodePen 嵌入
-  enableTweetEmbed: true # 推文嵌入
+  enableCodePenEmbed: false # CodePen 嵌入（当前无使用，需用时改回 true）
+  enableTweetEmbed: false # 推文嵌入（当前无使用，关闭可移除文章页 EmbedHydrator 水合）
   enableOGPreview: true # OG 预览卡片
   previewCacheTime: 30 # 预览缓存时间(天)
   lazyLoadEmbeds: true # 延迟加载嵌入
@@ -293,10 +293,10 @@ content:
   enableShokaSpoiler: true      # !!隐藏文字!!
   enableShokaRuby: true         # {文字^注音} 注音标注
   enableShokaHexoTags: true     # {% links %} {% media %} Hexo标签
-  enableMath: true              # $数学公式$ KaTeX渲染
+  enableMath: false             # $数学公式$ KaTeX渲染（关闭可消除文章页阻塞的 katex.min.css）
   enableCodeMeta: true          # 代码块增强 (title, mark, command)
-  enableQuiz: true              # 练习题交互功能
-  enableEncryptedBlock: true    # :::encrypted{password="..."} 加密内容块
+  enableQuiz: false             # 练习题交互功能（当前无使用，需用时改回 true）
+  enableEncryptedBlock: false   # :::encrypted{password="..."} 加密内容块（当前无使用，需用时改回 true）
 
 # =============================================================================
 # Motion
