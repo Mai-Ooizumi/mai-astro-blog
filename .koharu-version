@@ -1,5 +1,5 @@
 upstream: https://github.com/cosZone/astro-koharu
 tag: v7.9.0
 commit: e91d3859f72d18a47a149507f00b77b4c2b7ad72
-mdx_integration: "@astrojs/mdx@8.1.6"
+mdx_integration: "@astrojs/mdx@8.2.0"
 synced_at: 2026-12-17

@@ -7,8 +7,8 @@
     "node": ">=22.20.0"
   },
   "dependencies": {
-    "linkpeek": "3.4.2",
-    "sanitize-html": "2.18.1",
-    "tsx": "4.21.0"
+    "linkpeek": "3.6.7",
+    "sanitize-html": "2.18.2",
+    "tsx": "4.23.16"
   }
 }

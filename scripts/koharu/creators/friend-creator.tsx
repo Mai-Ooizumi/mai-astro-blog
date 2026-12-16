@@ -8,18 +8,7 @@ import { appendFriend, getFriendGroups, isValidUrl } from '../utils/new-operatio
 import type { CreatorProps, FriendData } from './types';
 
 type Step =
-  | 'site'
-  | 'url'
-  | 'owner'
-  | 'desc'
-  | 'image'
-  | 'color'
-  | 'color-custom'
-  | 'group'
-  | 'confirm'
-  | 'creating'
-  | 'done'
-  | 'error';
+  'site' | 'url' | 'owner' | 'desc' | 'image' | 'color' | 'color-custom' | 'group' | 'confirm' | 'creating' | 'done' | 'error';
 
 const INPUT_STEPS: Step[] = ['site', 'url', 'owner', 'desc', 'image', 'color', 'group'];
 
