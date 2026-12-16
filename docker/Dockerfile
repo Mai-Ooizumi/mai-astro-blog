@@ -8,7 +8,7 @@
 # Combines dependency installation and build in one stage to preserve pnpm
 # symlink structure (copying node_modules between stages breaks symlinks)
 # =============================================================================
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 
 # Only dynamic builds provide this value. Static builds keep it empty and do not
@@ -17,7 +17,7 @@ ARG KOHARU_SUITE_URL
 ENV KOHARU_SUITE_URL=${KOHARU_SUITE_URL}
 
 # Install the pnpm version used to generate the lockfile
-RUN corepack enable && corepack prepare pnpm@10.28.2 --activate
+RUN corepack enable && corepack prepare pnpm@12.29.0 --activate
 
 # Copy dependency metadata first (for Docker layer caching)
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -35,14 +35,14 @@ RUN pnpm build
 # =============================================================================
 # Stage 2a: Dynamic production (Astro Node standalone)
 # =============================================================================
-FROM node:22-alpine AS dynamic
+FROM node:24-alpine AS dynamic
 WORKDIR /app
 
 ENV HOST=0.0.0.0 \
     PORT=4321 \
     NODE_ENV=production
 
-RUN corepack enable && corepack prepare pnpm@10.28.2 --activate
+RUN corepack enable && corepack prepare pnpm@12.29.0 --activate
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY cms/package.json ./cms/package.json
