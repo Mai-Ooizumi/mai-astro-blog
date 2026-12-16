@@ -129,7 +129,7 @@
     "nanostores": "^1.5.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-error-boundary": "5.0.0",
+    "react-error-boundary": "6.1.7",
     "react-hook-form": "^7.93.0",
     "react-icons": "^5.7.0",
     "react-tweet": "^3.3.1",
