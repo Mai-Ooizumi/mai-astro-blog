@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "linkpeek": "3.6.7",
-    "sanitize-html": "2.18.2",
+    "sanitize-html": "2.19.0",
     "tsx": "4.23.16"
   }
 }
