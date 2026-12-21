@@ -609,9 +609,15 @@ analytics:
 # -----------------------------------------------------------------------------
 seo:
   robots:
-    # policy:                          # 爬虫策略（可选，取消注释并配置）
-    #   - userAgent: '*'
-    #     allow: '/'
+    policy:                          # 爬虫策略（可选，取消注释并配置）
+      - userAgent: '*'
+        allow: '/'
+      - userAgent: 'ClaudeBot'
+        disallow: '/'
+      - userAgent: 'Claude-SearchBot'
+        disallow: '/'
+      - userAgent: 'Claude-User'
+        disallow: '/'
     #     disallow:
     #       - '/api/'
     # host: true                       # 可选：添加 Host 指令（Yandex）
